@@ -76,8 +76,8 @@ Not in the repo, and not required to edit: `~/.local/share/nvim` (plugin checkou
 - **LSP**: `nvim-lspconfig` with `rust_analyzer`, `pyright`, `ts_ls`, `kotlin_lsp`, `html`, `cssls`
 - **Fuzzy finder**: `telescope.nvim` + `project.nvim` extension
 - **Git**: `gitsigns.nvim`, `codediff.nvim`, `git-worktree.nvim`
-- **Navigation**: `flash.nvim`, `harpoon`, `mini.jump`
-- **Editing**: `mini.nvim` modules (`jump`, `animate`, `cursorword`, `indentscope`)
+- **Navigation**: `flash.nvim`, `harpoon`
+- **Editing**: `mini.nvim` (`surround` on `gs`, `animate`, `cursorword`, `indentscope`, `map`)
 - **UI/UX**: `noice.nvim`, `nvim-notify`
 - **File tree**: `nvim-tree.lua`
 - **Terminal**: `nvchad.term` with custom keymaps
