@@ -16,9 +16,7 @@ You do **not** need to back up `~/.local/share/nvim` unless you want to avoid re
 - `git`
 - A [Nerd Font](https://www.nerdfonts.com/) for icons
 - A C compiler for `nvim-treesitter` (macOS already ships `clang`; on Linux install `gcc` / `build-essential`)
-- `npm` (Node is installed here with nvm) for the JavaScript language servers
 - `rustup` for Rust editing
-- Homebrew packages below, on macOS
 
 Plugins, colors, and keymaps live in this repo. Binaries do not: Neovim only looks them up on `PATH`.
 
@@ -38,19 +36,25 @@ Plugins, colors, and keymaps live in this repo. Binaries do not: Neovim only loo
 
 3. Install the tools this config calls. Versions are whatever is current on the machine; they are not pinned in git.
 
+   macOS (Homebrew):
+
    ```bash
-   # Language servers (npm)
-   npm install -g pyright typescript-language-server vscode-langservers-extracted
-
-   # Rust: compiler, rustfmt, and rust-analyzer (the rustup proxy is not enough)
-   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+   brew install neovim rustup biome ktlint kotlin-lsp pyright typescript-language-server vscode-langservers-extracted
+   rustup default stable
    rustup component add rustfmt rust-analyzer
-
-   # macOS. On Linux, install the same programs from your package manager.
-   brew install biome ktlint kotlin-lsp
    ```
 
-   `stylua` (Lua) and `prettier` (fallback for JS/TS) are configured but were not installed on the original machine. `biome` is what actually formats JS/TS there. `lua-language-server` is what NvChad enables for Lua and was also not installed.
+   Arch Linux (`paru` installs both official packages and AUR):
+
+   ```bash
+   paru -S neovim rustup biome ktlint pyright typescript-language-server vscode-html-languageserver vscode-css-languageserver
+   rustup default stable
+   rustup component add rustfmt rust-analyzer
+   ```
+
+   Kotlin is the one package that does not match across systems. This config runs the JetBrains binary `kotlin-lsp` (`brew install kotlin-lsp`). Arch's `kotlin-language-server` is a different server and a different command, so it will not attach. On Linux, install JetBrains `kotlin-lsp` from <https://github.com/Kotlin/kotlin-lsp> and make sure `kotlin-lsp` is on `PATH`.
+
+   `stylua` (Lua) and `prettier` (JS/TS fallback) are configured but were not installed on the original machine. `biome` is what formats JS/TS there. `lua-language-server` is what NvChad enables for Lua and was also not installed. On Arch those three are `paru -S stylua prettier lua-language-server`. On macOS, `brew install stylua prettier lua-language-server`.
 
 4. Start Neovim:
 
