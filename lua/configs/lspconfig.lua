@@ -110,6 +110,35 @@ local kotlin_config = {
 vim.lsp.config("kotlin_lsp", kotlin_config)
 vim.lsp.enable("kotlin_lsp")
 
+-- rust-analyzer viene del componente rustup (no de Mason).
+local ra_bin = vim.fn.exepath "rust-analyzer"
+if ra_bin == "" then
+  ra_bin = "rust-analyzer"
+end
+
+local rust_analyzer_config = {
+  name = "rust_analyzer",
+  cmd = { ra_bin },
+  filetypes = { "rust" },
+  root_markers = { "Cargo.toml", "rust-project.json", ".git" },
+  single_file_support = true,
+  settings = {
+    ["rust-analyzer"] = {
+      checkOnSave = true,
+      cargo = { allFeatures = true },
+    },
+  },
+}
+
+vim.lsp.config("rust_analyzer", rust_analyzer_config)
+vim.lsp.enable("rust_analyzer")
+
+for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+  if vim.bo[buf].filetype == "rust" and #vim.lsp.get_clients({ bufnr = buf, name = "rust_analyzer" }) == 0 then
+    vim.lsp.start(rust_analyzer_config, { bufnr = buf })
+  end
+end
+
 -- Attach a buffers Kotlin ya abiertos
 for _, buf in ipairs(vim.api.nvim_list_bufs()) do
   if vim.bo[buf].filetype == "kotlin" and #vim.lsp.get_clients({ bufnr = buf, name = "kotlin_lsp" }) == 0 then

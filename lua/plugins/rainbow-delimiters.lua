@@ -5,6 +5,10 @@ return {
     config = function()
       local rainbow = require "rainbow-delimiters"
 
+      -- El plugin pinta el primer nivel con RainbowDelimiterRed (#cc241d) y
+      -- `default = true`, así que un hl_override de NvChad no lo sustituye.
+      vim.api.nvim_set_hl(0, "RainbowDelimiterTeal", { fg = "#09deda" })
+
       require("rainbow-delimiters.setup").setup {
         strategy = {
           [""] = rainbow.strategy["global"],
@@ -19,7 +23,7 @@ return {
           lua = 210,
         },
         highlight = {
-          "RainbowDelimiterRed",
+          "RainbowDelimiterTeal",
           "RainbowDelimiterYellow",
           "RainbowDelimiterBlue",
           "RainbowDelimiterOrange",

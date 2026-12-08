@@ -7,6 +7,9 @@ return {
       vim.list_extend(opts.spec, {
         -- Groups
         { "<leader>b", group = "Buffer" },
+        { "<leader>h", group = "Console / Harpoon" },
+        { "<leader>p", group = "Terminales" },
+        { "<leader>pt", desc = "Telescope: terminales ocultas" },
         { "<leader>c", group = "Action / Cheatsheet" },
         { "<leader>f", group = "Telescope" },
         { "<leader>g", group = "Git" },
