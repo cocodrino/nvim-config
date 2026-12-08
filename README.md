@@ -52,9 +52,18 @@ Plugins, colors, and keymaps live in this repo. Binaries do not: Neovim only loo
    rustup component add rustfmt rust-analyzer
    ```
 
-   Kotlin is the one package that does not match across systems. This config runs the JetBrains binary `kotlin-lsp` (`brew install kotlin-lsp`). Arch's `kotlin-language-server` is a different server and a different command, so it will not attach. On Linux, install JetBrains `kotlin-lsp` from <https://github.com/Kotlin/kotlin-lsp> and make sure `kotlin-lsp` is on `PATH`.
-
    `stylua` (Lua) and `prettier` (JS/TS fallback) are configured but were not installed on the original machine. `biome` is what formats JS/TS there. `lua-language-server` is what NvChad enables for Lua and was also not installed. On Arch those three are `paru -S stylua prettier lua-language-server`. On macOS, `brew install stylua prettier lua-language-server`.
+
+### Kotlin
+
+`lua/configs/lspconfig.lua` starts the JetBrains server by the command name `kotlin-lsp` (`cmd = { kotlin_bin, "--stdio" }`). It does not start `kotlin-language-server`.
+
+| System | What to install | Binary Neovim runs |
+|---|---|---|
+| macOS | `brew install kotlin-lsp` (already in the brew line above) | `kotlin-lsp` |
+| Arch | There is no `kotlin-lsp` package. `paru -S kotlin-language-server` installs a different project (fwcd) whose command is `kotlin-language-server`. Neovim will not attach to it. | must be `kotlin-lsp` |
+
+On Linux, install the JetBrains server from <https://github.com/Kotlin/kotlin-lsp> and put the `kotlin-lsp` executable on `PATH`. Do not point this config at `kotlin-language-server` unless the `cmd` in `lspconfig.lua` is changed to match.
 
 4. Start Neovim:
 
